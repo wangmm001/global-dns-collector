@@ -45,7 +45,7 @@ Global DNS Collector 是一个自动化系统，用于发现、验证和监控�
 
 ```bash
 # 克隆项目
-git clone https://github.com/your-username/global-dns-collector.git
+git clone https://github.com/wangmm001/global-dns-collector.git
 cd global-dns-collector
 
 # 启动服务
@@ -260,8 +260,7 @@ MIT License - 详见 [LICENSE](LICENSE) 文件
 ## 📬 联系方式
 
 - 📧 Email: contact@global-dns.collector
-- 💬 Discord: [加入社区](https://discord.gg/xxx)
-- 🐦 Twitter: [@GlobalDNSCollector](https://twitter.com/xxx)
+- 🐛 Issues: [GitHub Issues](https://github.com/wangmm001/global-dns-collector/issues)
 
 ---
 
