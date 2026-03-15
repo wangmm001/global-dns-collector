@@ -1,0 +1,127 @@
+# Global DNS Collector - 采集器配置
+# 复制此文件为 collector.yaml 并修改配置
+
+# ==================== 扫描器配置 ====================
+scanner:
+  # 速率限制 (包/秒) - 避免对目标网络造成压力
+  rate_limit: 1000
+  
+  # 最大并发扫描任务数
+  concurrent_tasks: 500
+  
+  # 单个目标超时时间 (毫秒)
+  timeout_ms: 2000
+  
+  # 重试次数
+  retries: 2
+  
+  # 扫描端口
+  ports:
+    dns_udp: 53
+    dns_tcp: 53
+    dot: 853
+    doh: 443
+
+# ==================== 调度配置 ====================
+schedule:
+  # 全量扫描间隔 (天)
+  full_scan_interval: 28
+  
+  # 增量更新间隔 (天)
+  incremental_interval: 7
+  
+  # 健康检查间隔 (天)
+  health_check_interval: 1
+  
+  # 执行时间 (UTC)
+  execution_time: "02:00"
+  
+  # 时区
+  timezone: "UTC"
+
+# ==================== 存储配置 ====================
+storage:
+  # 数据保留天数
+  retention_days: 365
+  
+  # 启用自动备份
+  backup_enabled: true
+  
+  # 备份保留份数
+  backup_retention: 30
+  
+  # 导出目录
+  export_dir: "./data/exports"
+
+# ==================== 验证配置 ====================
+validation:
+  # 递归测试查询域名
+  test_domains:
+    - "google.com"
+    - "cloudflare.com"
+    - "example.com"
+  
+  # 版本查询启用
+  version_query_enabled: true
+  
+  # 最小置信度阈值
+  min_confidence_score: 0.5
+  
+  # 状态机配置
+  state_machine:
+    # 标记为不稳定前的失败次数
+    unstable_threshold: 1
+    # 标记为失效前的连续失败次数
+    inactive_threshold: 3
+    # 恢复活跃所需的成功次数
+    recovery_threshold: 1
+
+# ==================== 日志配置 ====================
+logging:
+  # 日志级别 (DEBUG, INFO, WARNING, ERROR)
+  level: INFO
+  
+  # 日志格式
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # 日志文件
+  file: "./logs/collector.log"
+  
+  # 日志轮转
+  rotation:
+    max_bytes: 10485760  # 10MB
+    backup_count: 5
+
+# ==================== 告警配置 ====================
+alerting:
+  # 启用告警
+  enabled: false
+  
+  # 告警渠道
+  channels:
+    # Slack Webhook
+    slack:
+      enabled: false
+      webhook_url: ""
+    
+    # Email
+    email:
+      enabled: false
+      smtp_server: ""
+      smtp_port: 587
+      from_addr: ""
+      to_addrs: []
+    
+    # Webhook
+    webhook:
+      enabled: false
+      url: ""
+  
+  # 告警阈值
+  thresholds:
+    # 扫描完成率低于此值告警
+    scan_completion_low: 0.8
+    # 活跃记录占比低于此值告警
+    active_ratio_low: 0.7
+    # 距离上次更新时间超过此值 (小时)
+    last_update_stale: 192
