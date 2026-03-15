@@ -62,7 +62,7 @@
 
 ```bash
 # 克隆项目
-git clone https://github.com/your-username/global-dns-collector.git
+git clone https://github.com/wangmm001/global-dns-collector.git
 cd global-dns-collector
 
 # 创建虚拟环境
@@ -194,7 +194,7 @@ pytest --cov=src --cov-report=html
 
 ## 联系方式
 
-- 💬 GitHub Discussions
-- 📧 contact@global-dns.collector
+- 💬 [GitHub Discussions](https://github.com/wangmm001/global-dns-collector/discussions)
+- 📧 [Open an Issue](https://github.com/wangmm001/global-dns-collector/issues)
 
 感谢你的贡献！🎉
